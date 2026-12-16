@@ -174,25 +174,11 @@ try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)||S;if(!S.box)S.box={}}c
 S.xp=S.xp||0;S.streak=S.streak||0;S.last=S.last||'';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function bx(i){return S.box[i]||0}
-function stat(k){var l=C.map(function(c,i){return[c,i]}).filter(function(x){return !k||x[0][0]===k});
+function stat(k){var l=C.map(function(c,i){return[c,i]}).filter(function(x){return !k||(G[k]?G[k].indexOf(x[0][0])>=0:x[0][0]===k)});
  var d=l.filter(function(x){return bx(x[1])>=3}).length;return{n:l.length,d:d}}
-function home(){
- var tot=stat(),lv=Math.floor(S.xp/100)+1,h='<div class="hero"><div class="mas">🦉</div><div><h1>Treino do 6º ano</h1><div class="small">Matemática e Português, com macetes e simulados</div></div></div><div class="stats"><span class="pill">🔥 '+S.streak+' dia(s) seguidos</span><span class="pill">🏅 Nível '+lv+'</span><span class="pill">⭐ '+tot.d+'/'+tot.n+'</span></div><div class="bar" style="--a:#ffb703"><i style="width:'+(S.xp%100)+'%"></i></div><div class="small">'+(100-S.xp%100)+' XP para o próximo nível</div>'+
- '<p class="sub">8 cards por vez. Pense, diga a resposta em voz alta e só depois vire o card. Cards errados voltam!</p>';
- Object.keys(D).forEach(function(k){var s=stat(k),p=Math.round(100*s.d/s.n);
-  h+='<button class="deck" style="--a:'+D[k].a+'" data-k="'+k+'"><span class="em">'+D[k].e+'</span><b>'+D[k].n+'</b><div class="bar"><i style="width:'+p+'%"></i></div><div class="small">'+s.d+' de '+s.n+' dominados</div></button>'});
- h+='<button class="deck mix" data-k="all"><span class="em">🎲</span><b>Misto (tudo embaralhado)</b><div class="small">Revisar assuntos diferentes ajuda a fixar</div></button>'+
- '<button class="deck" style="--a:#1c7ed6" data-k="s1"><span class="em">📝</span><b>Simulado 1: questões fechadas</b><div class="small">15 questões de Português, com alternativas.'+bs('b1')+'</div></button>'+
- '<button class="deck" style="--a:#e8590c" data-k="s2"><span class="em">✍️</span><b>Simulado 2: questões abertas</b><div class="small">15 questões de Português para responder digitando.'+bs('b2')+'</div></button>'+
- '<details><summary>🪜 Escadinha das medidas</summary><div class="ladder"><span>km</span><span>hm</span><span>dam</span><span>m</span><span>dm</span><span>cm</span><span>mm</span></div><p class="small">Para a direita (unidade menor): × 10 a cada degrau. Para a esquerda (unidade maior): ÷ 10 a cada degrau. Vale também para L e g.</p></details>'+
- '<button class="btn" id="rs">Zerar progresso</button>';
- app.innerHTML=h;
- app.querySelectorAll('.deck').forEach(function(b){b.onclick=function(){start(b.dataset.k)}});
- document.getElementById('rs').onclick=function(){if(this.dataset.s){S={box:{},xp:0,streak:0,last:''};save();home()}else{this.dataset.s=1;this.textContent='Tem certeza? Toque de novo'}};
-}
 function shuf(a){return a.sort(function(){return Math.random()-.5})}
 function start(k){if(k==='s1'||k==='s2')return sim(k==='s1'?1:2);
- var ids=C.map(function(c,i){return i}).filter(function(i){return k==='all'||C[i][0]===k});
+ var ids=C.map(function(c,i){return i}).filter(function(i){return G[k]?G[k].indexOf(C[i][0])>=0:C[i][0]===k});
  ids=shuf(ids).sort(function(a,b){return bx(a)-bx(b)}).slice(0,8);
  cur={q:shuf(ids),i:0,ok:0,re:{},flip:false};show();
 }
@@ -218,74 +204,107 @@ function end(){var t0=ds(new Date());if(S.last!==t0){S.streak=S.last===ds(new Da
  app.innerHTML='<div class="end"><div class="big">'+(t===0?'🏆':'⭐')+'</div><h1>Sessão concluída!</h1><p>'+m+'</p><p class="small">Voltar amanhã por 5 minutos vale mais do que estudar tudo de uma vez.</p><button class="btn" id="h">Voltar ao início</button></div>';
  document.getElementById('h').onclick=home;
 }
+var V='',G={M:'cmvs',P:'pro'};
 function bs(k){return S.best&&S.best[k]!=null?' Melhor: '+S.best[k]+'/15.':''}
+function gl(k){var d=D[k],t=stat(k);return '<button class="deck" style="--a:'+d.a+'" data-k="'+k+'"><span class="em">'+d.e+'</span><b>'+d.n+'</b><div class="bar"><i style="width:'+Math.round(100*t.d/t.n)+'%"></i></div><div class="small">'+t.d+' de '+t.n+' dominados</div></button>'}
+function fd(v,e,n,a,t){return '<button class="deck" style="--a:'+a+'" data-v="'+v+'"><span class="em">'+e+'</span><b>'+n+'</b><div class="small">'+t+'</div></button>'}
+function home(v){
+ if(typeof v==='string')V=v;
+ var tot=stat(),lv=Math.floor(S.xp/100)+1,h='<div class="hero"><div class="mas">🦉</div><div><h1>Treino do 6º ano</h1><div class="small">Matemática e Português, com macetes e simulados</div></div></div><div class="stats"><span class="pill">🔥 '+S.streak+' dia(s) seguidos</span><span class="pill">🏅 Nível '+lv+'</span><span class="pill">⭐ '+tot.d+'/'+tot.n+'</span></div><div class="bar" style="--a:#ffb703"><i style="width:'+(S.xp%100)+'%"></i></div><div class="small">'+(100-S.xp%100)+' XP para o próximo nível</div>';
+ if(!V){
+  var m=stat('M'),p=stat('P');
+  h+='<p class="sub">Escolha uma pasta para estudar.</p>'+fd('M','📐','Matemática','#1c7ed6',m.d+' de '+m.n+' cards dominados')+fd('P','📖','Português','#d6336c',p.d+' de '+p.n+' cards dominados')+fd('S','📝','Simulados','#e8590c','Português e Matemática, 15 questões cada')+'<button class="btn" id="rs">Zerar progresso</button>';
+ }else{
+  h+='<p><button class="link" data-v="">← Voltar para as pastas</button></p>';
+  if(V==='S'){
+   h+='<p class="sub">Corrige na hora! No final, você pode refazer só as que errou.</p>'+
+   '<button class="deck" style="--a:#d6336c" data-k="s1"><span class="em">📖</span><b>Simulado de Português</b><div class="small">15 questões: 8 fechadas e 7 abertas.'+bs('bP')+'</div></button>'+
+   '<button class="deck" style="--a:#1c7ed6" data-k="s2"><span class="em">📐</span><b>Simulado de Matemática</b><div class="small">15 questões: 8 fechadas e 7 abertas.'+bs('bM')+'</div></button>';
+  }else{
+   G[V].split('').forEach(function(k){h+=gl(k)});
+   h+='<button class="deck mix" data-k="'+V+'"><span class="em">🎲</span><b>Misto (tudo embaralhado)</b><div class="small">Revisar assuntos diferentes ajuda a fixar</div></button>';
+   if(V==='M')h+='<details><summary>🪜 Escadinha das medidas</summary><div class="ladder"><span>km</span><span>hm</span><span>dam</span><span>m</span><span>dm</span><span>cm</span><span>mm</span></div><p class="small">Para a direita (unidade menor): × 10 a cada degrau. Para a esquerda (unidade maior): ÷ 10 a cada degrau. Vale também para L e g.</p></details>';
+  }
+ }
+ app.innerHTML=h;
+ app.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){home(b.dataset.v)}});
+ app.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){start(b.dataset.k)}});
+ var r=document.getElementById('rs');if(r)r.onclick=function(){if(this.dataset.s){S={box:{},xp:0,streak:0,last:''};save();home('')}else{this.dataset.s=1;this.textContent='Tem certeza? Toque de novo'}};
+}
 var TX={
 A:'<b>Texto A: Por que o céu é azul?</b><br>A luz do Sol parece branca, mas é formada por várias cores. Ao chegar à atmosfera, ela encontra gases e partículas minúsculas que a espalham em todas as direções. A luz azul tem ondas curtas e se espalha muito mais que a vermelha. Por isso, durante o dia, vemos o azul vindo de todos os lados. No fim da tarde, a luz percorre um caminho maior até os nossos olhos e o azul se perde pelo caminho, deixando o céu alaranjado.',
 B:'<b>Texto B: REGIMENTO INTERNO DA BIBLIOTECA ESCOLAR</b><br>Art. 1º A biblioteca funciona de segunda a sexta, das 8h às 17h.<br>Art. 2º Cada aluno pode retirar até dois livros por vez.<br>Art. 3º O prazo de empréstimo é de 7 dias e pode ser renovado uma vez.<br>Art. 4º A devolução fora do prazo gera uma advertência.<br>Art. 5º É proibido comer ou beber dentro da biblioteca.<br>Art. 6º O aluno que danificar um livro deve repô-lo.'
 };
-var QF=[
+var SIM={1:[
 ['A','Qual é a principal finalidade do texto A?',['Divertir o leitor com uma história','Explicar um fenômeno da ciência ao público em geral','Dar ordens ao leitor','Vender um produto'],1,'O texto A é de divulgação científica: explica um fenômeno de forma simples.'],
 ['A','Segundo o texto A, por que vemos o céu azul durante o dia?',['Porque o céu reflete a cor do mar','Porque a luz azul é espalhada pela atmosfera mais que as outras cores','Porque o Sol é azul','Porque não há nuvens'],1,'A luz azul tem ondas curtas e se espalha mais, por isso o azul vem de todos os lados.'],
 ['A','No texto A, “partículas minúsculas” quer dizer partículas:',['muito grandes','muito pequenas','muito quentes','muito rápidas'],1,'Minúsculo significa muito pequeno.'],
-['A','Por que o céu fica alaranjado no fim da tarde?',['Porque a luz percorre um caminho maior e o azul se perde','Porque o Sol fica mais quente','Porque as nuvens ficam vermelhas','Porque a atmosfera some'],0,'Com o caminho maior, o azul se perde e sobram as cores mais quentes.'],
-['A','O que mostra que o texto A é de divulgação científica?',['Tem rimas e versos','Tem diálogos entre personagens','Explica um conceito da ciência com linguagem clara','Traz uma lista de regras'],2,'Divulgação científica explica ciência de modo claro, sem rimas nem diálogos de ficção.'],
+['A','Por que o céu fica alaranjado no fim da tarde? Responda em uma frase.','Porque a luz percorre um caminho maior e o azul se perde pelo caminho.',[['caminho','maior'],['azul','perde']]],
+['A','O texto A foi escrito para cientistas ou para o público em geral?','Para o público em geral.',[['publico']]],
 ['B','O texto B é um:',['poema','regimento, com regras de funcionamento','notícia de jornal','conto de aventura'],1,'Ele reúne regras de um lugar, em artigos numerados: é um regimento.'],
-['B','Quantos livros cada aluno pode retirar por vez?',['Um','Dois','Três','Sete'],1,'Art. 2º: até dois livros por vez.'],
 ['B','Pedro retirou um livro, não renovou e devolveu no 10º dia. O que acontece?',['Nada, pois o prazo é de 15 dias','Ele recebe uma advertência','Ele paga um livro novo','Ele fica sem ir à escola'],1,'O prazo é de 7 dias (Art. 3º). Devolver depois gera advertência (Art. 4º).'],
 ['B','Qual artigo proíbe comer ou beber na biblioteca?',['Art. 1º','Art. 3º','Art. 5º','Art. 6º'],2,'O Art. 5º traz essa proibição.'],
-['B','Quem estragar um livro deve:',['pedir desculpas','repô-lo','esconder o livro','pagar uma multa de 7 dias'],1,'Art. 6º: o aluno que danificar um livro deve repô-lo.'],
+['B','Qual é o prazo de empréstimo dos livros, em dias?','7 dias (Art. 3º).',[['#7'],['sete']]],
+['B','O que o aluno deve fazer se danificar um livro?','Repô-lo (Art. 6º).',[['repo'],['substitu'],['comprar'],['pagar']]],
 ['','Qual palavra está escrita corretamente?',['excessão','exceção','esceção','eceção'],1,'Exceção: a família de exceto usa XC.'],
-['','Complete: “Eu ______ o caderno ontem.”',['trouxe','trousse','trouce','trouxi'],0,'O verbo trazer fica “eu trouxe”.'],
-['','Complete: “Quero ir à praia, ______ está chovendo.”',['mais','mas','más','mai'],1,'“Mas” indica oposição (porém).'],
-['','Complete: “______ o céu é azul?”',['Porque','Por que','Porquê','Por quê'],1,'Pergunta no início da frase: por que, separado e sem acento.'],
-['','Qual destas palavras é proparoxítona (sempre acentuada)?',['café','lâmpada','jacaré','caju'],1,'Lâmpada: a sílaba forte é a antepenúltima (LÂM-pa-da).']
-];
-var QA=[
-['A','Com suas palavras, explique por que o céu é azul durante o dia.','A luz do Sol tem várias cores. A luz azul é espalhada pelos gases e partículas da atmosfera mais que as outras, então vemos azul em todo o céu.'],
-['A','Por que o céu fica alaranjado no fim da tarde?','A luz percorre um caminho maior na atmosfera, o azul se perde pelo caminho e sobram as cores mais quentes, como o laranja.'],
-['A','Cite duas palavras do texto que mostram que ele fala de ciência.','Exemplos: luz, atmosfera, gases, partículas, ondas.'],
-['A','O texto foi escrito para cientistas ou para o público em geral? Justifique.','Para o público em geral, porque usa linguagem simples e explica os conceitos sem termos muito difíceis.'],
-['A','Qual é a ideia principal do texto A?','Explicar por que o céu é azul de dia e alaranjado ao entardecer, por causa do espalhamento da luz.'],
-['B','Quantos dias dura o empréstimo e quantas vezes ele pode ser renovado?','7 dias, e pode ser renovado uma vez (Art. 3º).'],
-['B','Qual é o horário de funcionamento da biblioteca?','De segunda a sexta, das 8h às 17h (Art. 1º).'],
-['B','Para que serve um regimento?','Para reunir as regras de um lugar ou grupo, organizar a convivência e dizer o que pode e o que não pode ser feito.'],
-['B','Por que as regras do texto B aparecem em artigos numerados (Art. 1º, Art. 2º...)?','Para organizar as regras e facilitar encontrar, citar e consultar cada uma.'],
-['B','Lia quer levar 3 livros de uma vez. A regra permite? Explique.','Não. O Art. 2º permite no máximo dois livros por vez.'],
-['','Corrija a frase: “Eu moro numa caza bonita.”','Eu moro numa casa bonita. (O S entre vogais tem som de Z.)'],
-['','Complete com mas ou mais: “Ele é esperto, ____ preguiçoso.”','mas (indica oposição).'],
-['','Complete com por que, porque, por quê ou porquê: “Não fui à aula ____ estava doente.”','porque (é uma resposta, uma explicação).'],
-['','Passe para o plural: “O animal é muito rápido.”','Os animais são muito rápidos.'],
-['','Separe as sílabas de “computador” e diga qual é a sílaba tônica.','com-pu-ta-dor. A sílaba tônica é “dor” (palavra oxítona).']
-];
-function sim(n){cur={sim:n,Q:n===1?QF:QA,i:0,ok:0};sq()}
+['','Qual destas palavras é proparoxítona (sempre acentuada)?',['café','lâmpada','jacaré','caju'],1,'Lâmpada: a sílaba forte é a antepenúltima (LÂM-pa-da).'],
+['','Corrija a palavra escrita errado: “caza”.','casa (S entre vogais tem som de Z).',[['casa']]],
+['','Complete com mas ou mais: “Ele é esperto, ____ preguiçoso.”','mas (indica oposição).',[['mas']]],
+['','Passe para o plural: “O animal é muito rápido.”','Os animais são muito rápidos.',[['animais','rapidos']]]
+],2:[
+['','Quantos metros tem 3,5 km?',['350 m','3 500 m','35 000 m','35 m'],1,'km → m: unidade menor, multiplico por 1 000.'],
+['','Converta 4 500 mm em metros. Digite só o número.','4,5 m (mm → m, ÷ 1 000).',[['#4.5']]],
+['','Quantos minutos tem 2 h 15 min?',['135 min','215 min','120 min','175 min'],0,'2 × 60 = 120, mais 15 = 135.'],
+['','Que horas serão 50 minutos depois das 13h30? (exemplo de formato: 15h05)','14h20 (13h30 + 30 min = 14h, mais 20 min).',[['14h20'],['14:20']]],
+['','Uma garrafa tem 1,5 L. Quantos mL ela tem?',['15 mL','150 mL','1 500 mL','15 000 mL'],2,'L → mL: multiplico por 1 000.'],
+['','Quantos copos de 200 mL enchem 2 litros? Digite só o número.','10 copos (2 000 ÷ 200).',[['#10']]],
+['','Quantos gramas tem 0,75 kg?',['75 g','750 g','7 500 g','7,5 g'],1,'kg → g: multiplico por 1 000.'],
+['','Quantos litros cabem em 3 000 mL? Digite só o número.','3 litros (3 000 ÷ 1 000).',[['#3']]],
+['','Qual a área de um retângulo de 8 m por 5 m?',['13 m²','26 m²','40 m²','40 m'],2,'Área = base × altura = 8 × 5 = 40 m².'],
+['','Qual a área de um quadrado de lado 9 cm? Digite só o número.','81 cm² (9 × 9).',[['#81']]],
+['','Qual o volume de um bloco de 5 cm × 4 cm × 3 cm?',['12 cm³','60 cm³','47 cm³','60 cm²'],1,'5 × 4 × 3 = 60 cm³.'],
+['','Qual o volume de um cubo de aresta 4 cm? Digite só o número.','64 cm³ (4 × 4 × 4).',[['#64']]],
+['','Qual a média de 5, 7, 9 e 11?',['7','8','9','32'],1,'Soma = 32. 32 ÷ 4 = 8.'],
+['','Qual a moda de 3, 5, 5, 8, 5, 9? Digite só o número.','5 (aparece 3 vezes).',[['#5']]],
+['','Tenho 4 camisetas e 3 bermudas. Quantos looks diferentes posso montar?',['7','12','9','24'],1,'Multiplica as escolhas: 4 × 3 = 12.']
+]};
+function nm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'')}
+function chk(t,g){var n=nm(t);if(!n)return false;return g.some(function(a){return a.every(function(k){
+ if(k[0]==='#'){var m=n.replace(/(\d)\.(\d{3})(?!\d)/g,'$1$2').match(/\d+(?:[.,]\d+)?/);return !!m&&Math.abs(parseFloat(m[0].replace(',','.'))-parseFloat(k.slice(1)))<1e-9}
+ return n.indexOf(k)>=0})})}
+function sim(n,ids){var Q=SIM[n];ids=ids||Q.map(function(q,i){return i});cur={sim:n,Q:Q,ids:ids,i:0,ok:0,wrong:[]};sq()}
 function sq(){
- var q=cur.Q[cur.i];if(!q)return se();
- var cl=cur.sim===1,a=cl?'#1c7ed6':'#e8590c';
- app.innerHTML='<div class="top"><button class="link" id="bk">← Sair</button><span class="pill">Simulado '+cur.sim+'</span></div><div class="prog"><div class="bar" style="--a:'+a+'"><i style="width:'+Math.round(100*cur.i/15)+'%"></i></div><b>'+(cur.i+1)+'/15</b></div>'+(q[0]?'<div class="txt">'+TX[q[0]]+'</div>':'')+'<p><b>'+(cur.i+1)+'. '+q[1]+'</b></p><div id="bd"></div><div id="fb"></div>';
+ var id=cur.ids[cur.i];if(id===undefined)return se();
+ var q=cur.Q[id],cl=Array.isArray(q[2]),N=cur.ids.length,a=cur.sim===1?'#d6336c':'#1c7ed6';
+ app.innerHTML='<div class="top"><button class="link" id="bk">← Sair</button><span class="pill">'+(cur.sim===1?'Português':'Matemática')+(N<15?' (refazendo erros)':'')+'</span></div><div class="prog"><div class="bar" style="--a:'+a+'"><i style="width:'+Math.round(100*cur.i/N)+'%"></i></div><b>'+(cur.i+1)+'/'+N+'</b></div>'+(q[0]?'<div class="txt">'+TX[q[0]]+'</div>':'')+'<p><b>'+q[1]+'</b></p><div id="bd"></div><div id="fb"></div>';
  document.getElementById('bk').onclick=home;
  var bd=document.getElementById('bd'),fb=document.getElementById('fb');
- function nx(){var b=document.createElement('button');b.className='btn';b.textContent=cur.i===14?'Ver resultado':'Próxima →';b.onclick=function(){cur.i++;sq()};fb.appendChild(b)}
+ function mk(ok){if(ok){cur.ok++;S.xp+=5;fx('🎉')}else{cur.wrong.push(id);fx('💪')}save()}
+ function nx(){var b=document.createElement('button');b.className='btn';b.textContent=cur.i===N-1?'Ver resultado':'Próxima →';b.onclick=function(){cur.i++;sq()};fb.appendChild(b)}
  if(cl){
   bd.innerHTML=q[2].map(function(t,i){return '<button class="opt" data-i="'+i+'">'+'abcd'[i]+') '+t+'</button>'}).join('');
   bd.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
    var i=+b.dataset.i,all=bd.querySelectorAll('.opt');
    all.forEach(function(o){o.disabled=true});all[q[3]].classList.add('ok');
-   if(i===q[3]){cur.ok++;S.xp+=5;fx('🎉')}else{b.classList.add('no');fx('💪')}
-   save();fb.innerHTML='<div class="fb">'+(i===q[3]?'✅ Acertou! ':'❌ A resposta certa é a letra '+'abcd'[q[3]]+'. ')+q[4]+'</div>';nx()}});
+   if(i!==q[3])b.classList.add('no');
+   mk(i===q[3]);fb.innerHTML='<div class="fb">'+(i===q[3]?'✅ Acertou! ':'❌ A resposta certa é a letra '+'abcd'[q[3]]+'. ')+q[4]+'</div>';nx()}});
  }else{
   bd.innerHTML='<textarea id="ta" placeholder="Digite sua resposta aqui"></textarea><button class="btn" id="cf">Conferir resposta</button>';
   document.getElementById('cf').onclick=function(){
-   this.disabled=true;document.getElementById('ta').readOnly=true;
-   fb.innerHTML='<div class="fb"><b>Resposta esperada:</b> '+q[2]+'<br><span class="small">Compare com a sua. Foi parecida? Seja honesto!</span></div><div class="row"><button class="bad" id="n1">😅 Preciso melhorar</button><button class="good" id="y1">👍 Acertei</button></div>';
-   document.getElementById('y1').onclick=function(){cur.ok++;S.xp+=5;save();fx('🎉');cur.i++;sq()};
-   document.getElementById('n1').onclick=function(){fx('💪');cur.i++;sq()};
+   this.disabled=true;var ta=document.getElementById('ta'),ok=chk(ta.value,q[3]);ta.readOnly=true;mk(ok);
+   fb.innerHTML=ok?'<div class="fb">✅ Correto! Resposta esperada: '+q[2]+'</div>':'<div class="fb">❌ Resposta esperada: '+q[2]+'</div><button class="btn" id="ov">Minha resposta está certa, só escrevi diferente</button>';
+   var ov=document.getElementById('ov');
+   if(ov)ov.onclick=function(){cur.wrong=cur.wrong.filter(function(x){return x!==id});cur.ok++;S.xp+=5;save();fx('🎉');fb.firstChild.textContent='✅ Contada como certa.';ov.remove()};
+   nx();
   };
  }
 }
 function se(){
- var k='b'+cur.sim,p=Math.round(100*cur.ok/15);S.best=S.best||{};if((S.best[k]||0)<cur.ok)S.best[k]=cur.ok;save();
- app.innerHTML='<div class="end"><div class="big">'+(p>=80?'🏆':p>=50?'⭐':'💪')+'</div><h1>'+cur.ok+' de 15 ('+p+'%)</h1><p>'+(p>=80?'Mandou muito bem!':p>=50?'Bom! Revise os cards do que errou e tente de novo.':'Tudo bem! Estude os cards e refaça o simulado.')+'</p><p class="small">Melhor resultado: '+S.best[k]+' de 15</p><button class="btn" id="rp">Refazer simulado</button><button class="btn" id="h">Voltar ao início</button></div>';
- document.getElementById('h').onclick=home;document.getElementById('rp').onclick=function(){sim(cur.sim)};
+ var N=cur.ids.length,p=Math.round(100*cur.ok/N),k=cur.sim===1?'bP':'bM',w=cur.wrong.slice(),n=cur.sim;
+ if(N===15){S.best=S.best||{};if((S.best[k]||0)<cur.ok)S.best[k]=cur.ok}save();
+ app.innerHTML='<div class="end"><div class="big">'+(p>=80?'🏆':p>=50?'⭐':'💪')+'</div><h1>'+cur.ok+' de '+N+' ('+p+'%)</h1><p>'+(w.length?'Você errou '+w.length+'. Que tal refazer só essas?':'Nenhum erro! Parabéns!')+'</p>'+(w.length?'<button class="btn" id="rw">🔁 Refazer só as que errei ('+w.length+')</button>':'')+'<button class="btn" id="rp">Refazer o simulado inteiro</button><button class="btn" id="h">Voltar</button></div>';
+ document.getElementById('h').onclick=home;document.getElementById('rp').onclick=function(){sim(n)};
+ var r=document.getElementById('rw');if(r)r.onclick=function(){sim(n,w)};
 }
 home();
 </script>
