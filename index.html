@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Treino de Matemática – 6º ano</title>
+<title>Treino do 6º ano – Matemática e Português</title>
 <meta name="claude:search" content="Flashcards de matemática para o 6º ano com revisão espaçada em caixinhas. Cobre medidas de comprimento, tempo, capacidade, massa, área, volume, estatística e possibilidades. Sessões curtas de 8 cards, cards errados voltam, com macetes. Parecido com Anki.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -49,6 +49,11 @@ summary{cursor:pointer;font-weight:800}
 .prog{display:flex;align-items:center;gap:10px}.prog .bar{flex:1;margin:0}
 .link{background:none;border:0;font:inherit;color:var(--mu);font-weight:800;cursor:pointer;padding:6px 0}
 .end{text-align:center;padding:24px 8px}.end .big{font-size:4rem}
+.txt{background:var(--sf);border:2px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0;font-size:.95rem}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--sf);color:var(--tx);border:3px solid var(--bd);border-radius:14px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.opt.ok{border-color:var(--ok)}.opt.no{border-color:var(--no)}
+textarea{width:100%;min-height:96px;font:inherit;border:3px solid var(--bd);border-radius:14px;padding:10px;background:var(--sf);color:var(--tx)}
+.fb{background:var(--sf);border-left:6px solid var(--ok);border-radius:10px;padding:10px 12px;margin:10px 0}
 :focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.card,.bar i{transition:none}.mas,.pop{animation:none}}
 </style>
@@ -60,7 +65,10 @@ var D={
 c:{n:'Comprimento e tempo',e:'📏',a:'#e8590c'},
 m:{n:'Capacidade e massa',e:'⚖️',a:'#1c7ed6'},
 v:{n:'Área e volume',e:'🧊',a:'#2b9348'},
-s:{n:'Estatística e possibilidades',e:'📊',a:'#b5179e'}
+s:{n:'Estatística e possibilidades',e:'📊',a:'#b5179e'},
+p:{n:'Divulgação científica',e:'🔬',a:'#0c8599'},
+r:{n:'Regimento e regras',e:'📜',a:'#d6336c'},
+o:{n:'Ortografia',e:'✏️',a:'#7048e8'}
 };
 var C=[
 ['c','Quantos metros tem 1 km?','1 000 m','quilo = mil. Quilo de feijão = 1 000 g, quilômetro = 1 000 m.'],
@@ -133,7 +141,33 @@ var C=[
 ['s','Lançando 2 moedas, quais os resultados possíveis?','4: cara-cara, cara-coroa, coroa-cara e coroa-coroa','2 × 2 = 4 possibilidades.'],
 ['s','Ao lançar um dado, qual a chance de sair número par?','3 em 6, ou seja, metade','Pares: 2, 4 e 6.'],
 ['s','Quantos números de 2 algarismos diferentes posso formar com 1, 2 e 3?','6 números: 12, 13, 21, 23, 31 e 32','3 opções para o primeiro × 2 para o segundo.'],
-['s','Um gráfico mostra 4 turmas com 20, 25, 15 e 20 alunos. Qual a moda e a média?','Moda 20 e média 20','Moda: o 20 aparece 2 vezes. Média: 80 ÷ 4 = 20.']
+['s','Um gráfico mostra 4 turmas com 20, 25, 15 e 20 alunos. Qual a moda e a média?','Moda 20 e média 20','Moda: o 20 aparece 2 vezes. Média: 80 ÷ 4 = 20.'],
+['p','O que é um texto de divulgação científica?','Texto que explica descobertas e conceitos da ciência em linguagem simples, para o público em geral.','O cientista fala difícil. A divulgação traduz para todo mundo entender.'],
+['p','Qual a finalidade de um artigo de divulgação científica?','Informar e explicar um assunto da ciência.','Pergunte: o que este texto quer me ensinar?'],
+['p','Onde circulam textos de divulgação científica?','Em revistas e sites de ciência, jornais, livros e vídeos educativos.','Se explica ciência para todos, é divulgação.'],
+['p','Quais são as partes comuns de um artigo de divulgação científica?','Título chamativo, introdução do tema, desenvolvimento (a explicação) e conclusão.','Começo apresenta, meio explica, fim fecha a ideia.'],
+['p','Que linguagem predomina nesses textos?','Clara e objetiva, geralmente em 3ª pessoa, com termos científicos explicados.','Poucas gírias e nada de rodeios.'],
+['p','Apareceu uma palavra científica difícil. O que fazer?','Ler a frase toda e procurar pistas no contexto. Se precisar, consultar o dicionário.','Palavras vizinhas costumam dar dicas do significado.'],
+['p','Para que servem exemplos, comparações e dados nesses textos?','Para deixar a explicação mais clara e mais confiável.','Exemplo é a ponte entre a ciência e o dia a dia.'],
+['p','Fato ou opinião: “A água ferve a 100 °C ao nível do mar.”','Fato, porque pode ser comprovado.','Opinião é o que alguém acha. Fato dá para provar.'],
+['r','O que é um regimento (ou regulamento)?','Texto com as regras de funcionamento de um lugar ou grupo, como escola, clube ou biblioteca.','Regimento = livro de regras da casa.'],
+['r','Para que serve um regimento?','Organizar a convivência e informar direitos, deveres e o que é proibido.','Todo mundo joga o mesmo jogo, com as mesmas regras.'],
+['r','Como as regras de um regimento costumam ser organizadas?','Em artigos numerados (Art. 1º, Art. 2º...), às vezes com parágrafos.','Numerar ajuda a encontrar e citar cada regra.'],
+['r','Que linguagem o regimento usa?','Formal, objetiva e precisa, com expressões como deve, pode e é proibido.','Sem enrolação, para ninguém interpretar errado.'],
+['r','Qual a diferença entre direito e dever?','Direito é o que a pessoa pode usar ou exigir. Dever é o que ela precisa cumprir.','Direito = posso. Dever = preciso.'],
+['r','O que acontece quando alguém descumpre uma regra do regimento?','Recebe a consequência prevista no texto, como uma advertência.','A regra quase sempre diz qual é a consequência.'],
+['r','Como achar rápido uma regra dentro de um regimento?','Procurando o número do artigo ou uma palavra-chave no texto.','Leia o assunto de cada artigo, sem ler tudo de novo.'],
+['o','Mas ou mais? “Quero sair, ___ está chovendo.”','mas','Mas = porém, ideia de oposição. Mais = quantidade, o contrário de menos.'],
+['o','Quando usar por que, porque, por quê e porquê?','Por que: pergunta. Porque: resposta. Por quê: pergunta no fim da frase. Porquê: substantivo (o porquê).','Por que você chorou? Porque caí. Chorou por quê? Não sei o porquê.'],
+['o','O S entre duas vogais tem som de quê? Como escrever o som de S?','Tem som de Z (casa, mesa). Para o som de S entre vogais, use SS (massa, passo).','Casa tem um S só. Massa tem dois.'],
+['o','Qual está certa: exceção ou excessão?','exceção','Exceto e exceção são da mesma família e usam XC.'],
+['o','Depois de ditongo (ai, ei, ou), geralmente usamos X ou CH?','X: caixa, peixe, baixo.','Exceções existem, como recauchutar. Mas a regra ajuda muito.'],
+['o','Como se acentuam as palavras proparoxítonas?','Todas levam acento: lâmpada, árvore, máquina.','A sílaba forte é a antepenúltima.'],
+['o','Quando acentuar as oxítonas (sílaba forte no final)?','Quando terminam em A(s), E(s), O(s), EM ou ENS: sofá, café, avô, também.','Se é forte no final e termina assim, leva acento.'],
+['o','Quando acentuar as paroxítonas? Dê exemplos.','Quando terminam em L, R, X, N, I(S), ÃO(S) ou ditongo: fácil, açúcar, táxi, órfão.','A maioria das palavras é paroxítona e não leva acento.'],
+['o','Mal ou mau? “Ele é um ___ aluno.” e “Ele se comportou ___.”','mau aluno e comportou mal','Troque por bom ou bem. Bom → mau. Bem → mal.'],
+['o','A gente ou agente?','A gente = nós (“A gente vai”). Agente = quem age (agente de saúde).','A gente tem espaço porque dá para trocar por nós.'],
+['o','Há ou a, quando falamos de tempo?','Há = tempo passado (há dois dias). A = tempo futuro (daqui a dois dias).','Há combina com o que já passou.']
 ];
 var KEY='fc6v1',S={box:{}},cur=null,app=document.getElementById('app');
 try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)||S;if(!S.box)S.box={}}catch(e){}
@@ -143,11 +177,13 @@ function bx(i){return S.box[i]||0}
 function stat(k){var l=C.map(function(c,i){return[c,i]}).filter(function(x){return !k||x[0][0]===k});
  var d=l.filter(function(x){return bx(x[1])>=3}).length;return{n:l.length,d:d}}
 function home(){
- var tot=stat(),lv=Math.floor(S.xp/100)+1,h='<div class="hero"><div class="mas">🦉</div><div><h1>Treino de Matemática</h1><div class="small">6º ano, com macetes e desafios</div></div></div><div class="stats"><span class="pill">🔥 '+S.streak+' dia(s) seguidos</span><span class="pill">🏅 Nível '+lv+'</span><span class="pill">⭐ '+tot.d+'/'+tot.n+'</span></div><div class="bar" style="--a:#ffb703"><i style="width:'+(S.xp%100)+'%"></i></div><div class="small">'+(100-S.xp%100)+' XP para o próximo nível</div>'+
+ var tot=stat(),lv=Math.floor(S.xp/100)+1,h='<div class="hero"><div class="mas">🦉</div><div><h1>Treino do 6º ano</h1><div class="small">Matemática e Português, com macetes e simulados</div></div></div><div class="stats"><span class="pill">🔥 '+S.streak+' dia(s) seguidos</span><span class="pill">🏅 Nível '+lv+'</span><span class="pill">⭐ '+tot.d+'/'+tot.n+'</span></div><div class="bar" style="--a:#ffb703"><i style="width:'+(S.xp%100)+'%"></i></div><div class="small">'+(100-S.xp%100)+' XP para o próximo nível</div>'+
  '<p class="sub">8 cards por vez. Pense, diga a resposta em voz alta e só depois vire o card. Cards errados voltam!</p>';
  Object.keys(D).forEach(function(k){var s=stat(k),p=Math.round(100*s.d/s.n);
   h+='<button class="deck" style="--a:'+D[k].a+'" data-k="'+k+'"><span class="em">'+D[k].e+'</span><b>'+D[k].n+'</b><div class="bar"><i style="width:'+p+'%"></i></div><div class="small">'+s.d+' de '+s.n+' dominados</div></button>'});
  h+='<button class="deck mix" data-k="all"><span class="em">🎲</span><b>Misto (tudo embaralhado)</b><div class="small">Revisar assuntos diferentes ajuda a fixar</div></button>'+
+ '<button class="deck" style="--a:#1c7ed6" data-k="s1"><span class="em">📝</span><b>Simulado 1: questões fechadas</b><div class="small">15 questões de Português, com alternativas.'+bs('b1')+'</div></button>'+
+ '<button class="deck" style="--a:#e8590c" data-k="s2"><span class="em">✍️</span><b>Simulado 2: questões abertas</b><div class="small">15 questões de Português para responder digitando.'+bs('b2')+'</div></button>'+
  '<details><summary>🪜 Escadinha das medidas</summary><div class="ladder"><span>km</span><span>hm</span><span>dam</span><span>m</span><span>dm</span><span>cm</span><span>mm</span></div><p class="small">Para a direita (unidade menor): × 10 a cada degrau. Para a esquerda (unidade maior): ÷ 10 a cada degrau. Vale também para L e g.</p></details>'+
  '<button class="btn" id="rs">Zerar progresso</button>';
  app.innerHTML=h;
@@ -155,7 +191,7 @@ function home(){
  document.getElementById('rs').onclick=function(){if(this.dataset.s){S={box:{},xp:0,streak:0,last:''};save();home()}else{this.dataset.s=1;this.textContent='Tem certeza? Toque de novo'}};
 }
 function shuf(a){return a.sort(function(){return Math.random()-.5})}
-function start(k){
+function start(k){if(k==='s1'||k==='s2')return sim(k==='s1'?1:2);
  var ids=C.map(function(c,i){return i}).filter(function(i){return k==='all'||C[i][0]===k});
  ids=shuf(ids).sort(function(a,b){return bx(a)-bx(b)}).slice(0,8);
  cur={q:shuf(ids),i:0,ok:0,re:{},flip:false};show();
@@ -181,6 +217,75 @@ function end(){var t0=ds(new Date());if(S.last!==t0){S.streak=S.last===ds(new Da
  var t=Object.keys(cur.re).length,m=t===0?'Perfeito! Nenhum erro 🎉':t<=2?'Muito bem! Os errados voltam amanhã.':'Boa! Repetir é como se aprende.';
  app.innerHTML='<div class="end"><div class="big">'+(t===0?'🏆':'⭐')+'</div><h1>Sessão concluída!</h1><p>'+m+'</p><p class="small">Voltar amanhã por 5 minutos vale mais do que estudar tudo de uma vez.</p><button class="btn" id="h">Voltar ao início</button></div>';
  document.getElementById('h').onclick=home;
+}
+function bs(k){return S.best&&S.best[k]!=null?' Melhor: '+S.best[k]+'/15.':''}
+var TX={
+A:'<b>Texto A: Por que o céu é azul?</b><br>A luz do Sol parece branca, mas é formada por várias cores. Ao chegar à atmosfera, ela encontra gases e partículas minúsculas que a espalham em todas as direções. A luz azul tem ondas curtas e se espalha muito mais que a vermelha. Por isso, durante o dia, vemos o azul vindo de todos os lados. No fim da tarde, a luz percorre um caminho maior até os nossos olhos e o azul se perde pelo caminho, deixando o céu alaranjado.',
+B:'<b>Texto B: REGIMENTO INTERNO DA BIBLIOTECA ESCOLAR</b><br>Art. 1º A biblioteca funciona de segunda a sexta, das 8h às 17h.<br>Art. 2º Cada aluno pode retirar até dois livros por vez.<br>Art. 3º O prazo de empréstimo é de 7 dias e pode ser renovado uma vez.<br>Art. 4º A devolução fora do prazo gera uma advertência.<br>Art. 5º É proibido comer ou beber dentro da biblioteca.<br>Art. 6º O aluno que danificar um livro deve repô-lo.'
+};
+var QF=[
+['A','Qual é a principal finalidade do texto A?',['Divertir o leitor com uma história','Explicar um fenômeno da ciência ao público em geral','Dar ordens ao leitor','Vender um produto'],1,'O texto A é de divulgação científica: explica um fenômeno de forma simples.'],
+['A','Segundo o texto A, por que vemos o céu azul durante o dia?',['Porque o céu reflete a cor do mar','Porque a luz azul é espalhada pela atmosfera mais que as outras cores','Porque o Sol é azul','Porque não há nuvens'],1,'A luz azul tem ondas curtas e se espalha mais, por isso o azul vem de todos os lados.'],
+['A','No texto A, “partículas minúsculas” quer dizer partículas:',['muito grandes','muito pequenas','muito quentes','muito rápidas'],1,'Minúsculo significa muito pequeno.'],
+['A','Por que o céu fica alaranjado no fim da tarde?',['Porque a luz percorre um caminho maior e o azul se perde','Porque o Sol fica mais quente','Porque as nuvens ficam vermelhas','Porque a atmosfera some'],0,'Com o caminho maior, o azul se perde e sobram as cores mais quentes.'],
+['A','O que mostra que o texto A é de divulgação científica?',['Tem rimas e versos','Tem diálogos entre personagens','Explica um conceito da ciência com linguagem clara','Traz uma lista de regras'],2,'Divulgação científica explica ciência de modo claro, sem rimas nem diálogos de ficção.'],
+['B','O texto B é um:',['poema','regimento, com regras de funcionamento','notícia de jornal','conto de aventura'],1,'Ele reúne regras de um lugar, em artigos numerados: é um regimento.'],
+['B','Quantos livros cada aluno pode retirar por vez?',['Um','Dois','Três','Sete'],1,'Art. 2º: até dois livros por vez.'],
+['B','Pedro retirou um livro, não renovou e devolveu no 10º dia. O que acontece?',['Nada, pois o prazo é de 15 dias','Ele recebe uma advertência','Ele paga um livro novo','Ele fica sem ir à escola'],1,'O prazo é de 7 dias (Art. 3º). Devolver depois gera advertência (Art. 4º).'],
+['B','Qual artigo proíbe comer ou beber na biblioteca?',['Art. 1º','Art. 3º','Art. 5º','Art. 6º'],2,'O Art. 5º traz essa proibição.'],
+['B','Quem estragar um livro deve:',['pedir desculpas','repô-lo','esconder o livro','pagar uma multa de 7 dias'],1,'Art. 6º: o aluno que danificar um livro deve repô-lo.'],
+['','Qual palavra está escrita corretamente?',['excessão','exceção','esceção','eceção'],1,'Exceção: a família de exceto usa XC.'],
+['','Complete: “Eu ______ o caderno ontem.”',['trouxe','trousse','trouce','trouxi'],0,'O verbo trazer fica “eu trouxe”.'],
+['','Complete: “Quero ir à praia, ______ está chovendo.”',['mais','mas','más','mai'],1,'“Mas” indica oposição (porém).'],
+['','Complete: “______ o céu é azul?”',['Porque','Por que','Porquê','Por quê'],1,'Pergunta no início da frase: por que, separado e sem acento.'],
+['','Qual destas palavras é proparoxítona (sempre acentuada)?',['café','lâmpada','jacaré','caju'],1,'Lâmpada: a sílaba forte é a antepenúltima (LÂM-pa-da).']
+];
+var QA=[
+['A','Com suas palavras, explique por que o céu é azul durante o dia.','A luz do Sol tem várias cores. A luz azul é espalhada pelos gases e partículas da atmosfera mais que as outras, então vemos azul em todo o céu.'],
+['A','Por que o céu fica alaranjado no fim da tarde?','A luz percorre um caminho maior na atmosfera, o azul se perde pelo caminho e sobram as cores mais quentes, como o laranja.'],
+['A','Cite duas palavras do texto que mostram que ele fala de ciência.','Exemplos: luz, atmosfera, gases, partículas, ondas.'],
+['A','O texto foi escrito para cientistas ou para o público em geral? Justifique.','Para o público em geral, porque usa linguagem simples e explica os conceitos sem termos muito difíceis.'],
+['A','Qual é a ideia principal do texto A?','Explicar por que o céu é azul de dia e alaranjado ao entardecer, por causa do espalhamento da luz.'],
+['B','Quantos dias dura o empréstimo e quantas vezes ele pode ser renovado?','7 dias, e pode ser renovado uma vez (Art. 3º).'],
+['B','Qual é o horário de funcionamento da biblioteca?','De segunda a sexta, das 8h às 17h (Art. 1º).'],
+['B','Para que serve um regimento?','Para reunir as regras de um lugar ou grupo, organizar a convivência e dizer o que pode e o que não pode ser feito.'],
+['B','Por que as regras do texto B aparecem em artigos numerados (Art. 1º, Art. 2º...)?','Para organizar as regras e facilitar encontrar, citar e consultar cada uma.'],
+['B','Lia quer levar 3 livros de uma vez. A regra permite? Explique.','Não. O Art. 2º permite no máximo dois livros por vez.'],
+['','Corrija a frase: “Eu moro numa caza bonita.”','Eu moro numa casa bonita. (O S entre vogais tem som de Z.)'],
+['','Complete com mas ou mais: “Ele é esperto, ____ preguiçoso.”','mas (indica oposição).'],
+['','Complete com por que, porque, por quê ou porquê: “Não fui à aula ____ estava doente.”','porque (é uma resposta, uma explicação).'],
+['','Passe para o plural: “O animal é muito rápido.”','Os animais são muito rápidos.'],
+['','Separe as sílabas de “computador” e diga qual é a sílaba tônica.','com-pu-ta-dor. A sílaba tônica é “dor” (palavra oxítona).']
+];
+function sim(n){cur={sim:n,Q:n===1?QF:QA,i:0,ok:0};sq()}
+function sq(){
+ var q=cur.Q[cur.i];if(!q)return se();
+ var cl=cur.sim===1,a=cl?'#1c7ed6':'#e8590c';
+ app.innerHTML='<div class="top"><button class="link" id="bk">← Sair</button><span class="pill">Simulado '+cur.sim+'</span></div><div class="prog"><div class="bar" style="--a:'+a+'"><i style="width:'+Math.round(100*cur.i/15)+'%"></i></div><b>'+(cur.i+1)+'/15</b></div>'+(q[0]?'<div class="txt">'+TX[q[0]]+'</div>':'')+'<p><b>'+(cur.i+1)+'. '+q[1]+'</b></p><div id="bd"></div><div id="fb"></div>';
+ document.getElementById('bk').onclick=home;
+ var bd=document.getElementById('bd'),fb=document.getElementById('fb');
+ function nx(){var b=document.createElement('button');b.className='btn';b.textContent=cur.i===14?'Ver resultado':'Próxima →';b.onclick=function(){cur.i++;sq()};fb.appendChild(b)}
+ if(cl){
+  bd.innerHTML=q[2].map(function(t,i){return '<button class="opt" data-i="'+i+'">'+'abcd'[i]+') '+t+'</button>'}).join('');
+  bd.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+   var i=+b.dataset.i,all=bd.querySelectorAll('.opt');
+   all.forEach(function(o){o.disabled=true});all[q[3]].classList.add('ok');
+   if(i===q[3]){cur.ok++;S.xp+=5;fx('🎉')}else{b.classList.add('no');fx('💪')}
+   save();fb.innerHTML='<div class="fb">'+(i===q[3]?'✅ Acertou! ':'❌ A resposta certa é a letra '+'abcd'[q[3]]+'. ')+q[4]+'</div>';nx()}});
+ }else{
+  bd.innerHTML='<textarea id="ta" placeholder="Digite sua resposta aqui"></textarea><button class="btn" id="cf">Conferir resposta</button>';
+  document.getElementById('cf').onclick=function(){
+   this.disabled=true;document.getElementById('ta').readOnly=true;
+   fb.innerHTML='<div class="fb"><b>Resposta esperada:</b> '+q[2]+'<br><span class="small">Compare com a sua. Foi parecida? Seja honesto!</span></div><div class="row"><button class="bad" id="n1">😅 Preciso melhorar</button><button class="good" id="y1">👍 Acertei</button></div>';
+   document.getElementById('y1').onclick=function(){cur.ok++;S.xp+=5;save();fx('🎉');cur.i++;sq()};
+   document.getElementById('n1').onclick=function(){fx('💪');cur.i++;sq()};
+  };
+ }
+}
+function se(){
+ var k='b'+cur.sim,p=Math.round(100*cur.ok/15);S.best=S.best||{};if((S.best[k]||0)<cur.ok)S.best[k]=cur.ok;save();
+ app.innerHTML='<div class="end"><div class="big">'+(p>=80?'🏆':p>=50?'⭐':'💪')+'</div><h1>'+cur.ok+' de 15 ('+p+'%)</h1><p>'+(p>=80?'Mandou muito bem!':p>=50?'Bom! Revise os cards do que errou e tente de novo.':'Tudo bem! Estude os cards e refaça o simulado.')+'</p><p class="small">Melhor resultado: '+S.best[k]+' de 15</p><button class="btn" id="rp">Refazer simulado</button><button class="btn" id="h">Voltar ao início</button></div>';
+ document.getElementById('h').onclick=home;document.getElementById('rp').onclick=function(){sim(cur.sim)};
 }
 home();
 </script>
