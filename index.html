@@ -180,7 +180,7 @@ function shuf(a){return a.sort(function(){return Math.random()-.5})}
 function start(k){if(k==='s1'||k==='s2')return sim(k==='s1'?1:2);
  var ids=C.map(function(c,i){return i}).filter(function(i){return G[k]?G[k].indexOf(C[i][0])>=0:C[i][0]===k});
  ids=shuf(ids).sort(function(a,b){return bx(a)-bx(b)}).slice(0,8);
- cur={q:shuf(ids),i:0,ok:0,re:{},flip:false};show();
+ cur={q:shuf(ids),i:0,ok:0,re:{},flip:false};ss();show();
 }
 function show(){
  if(cur.i>=cur.q.length)return end();
@@ -193,13 +193,13 @@ function show(){
  var cd=document.getElementById('cd'),no=document.getElementById('no'),yes=document.getElementById('yes');
  function fl(){cd.classList.add('flip');no.disabled=yes.disabled=false}
  cd.onclick=fl;cd.onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();fl()}};
- yes.onclick=function(){S.box[id]=Math.min(3,bx(id)+1);cur.ok++;S.xp+=10;save();fx(['🎉','⭐','🔥','🚀'][cur.ok%4]);cur.i++;show()};
- no.onclick=function(){S.box[id]=0;S.xp+=2;save();fx('💪');if(!cur.re[id]){cur.re[id]=1;cur.q.push(id)}cur.i++;show()};
+ yes.onclick=function(){S.box[id]=Math.min(3,bx(id)+1);cur.ok++;S.xp+=10;save();fx(['🎉','⭐','🔥','🚀'][cur.ok%4]);cur.i++;ss();show()};
+ no.onclick=function(){S.box[id]=0;S.xp+=2;save();fx('💪');if(!cur.re[id]){cur.re[id]=1;cur.q.push(id)}cur.i++;ss();show()};
  document.getElementById('bk').onclick=home;
 }
 function fx(e){var p=document.createElement('div');p.className='pop';p.textContent=e;document.body.appendChild(p);setTimeout(function(){p.remove()},700)}
 function ds(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function end(){var t0=ds(new Date());if(S.last!==t0){S.streak=S.last===ds(new Date(Date.now()-864e5))?S.streak+1:1;S.last=t0;save()}
+function end(){delete S.sess;save();var t0=ds(new Date());if(S.last!==t0){S.streak=S.last===ds(new Date(Date.now()-864e5))?S.streak+1:1;S.last=t0;save()}
  var t=Object.keys(cur.re).length,m=t===0?'Perfeito! Nenhum erro 🎉':t<=2?'Muito bem! Os errados voltam amanhã.':'Boa! Repetir é como se aprende.';
  app.innerHTML='<div class="end"><div class="big">'+(t===0?'🏆':'⭐')+'</div><h1>Sessão concluída!</h1><p>'+m+'</p><p class="small">Voltar amanhã por 5 minutos vale mais do que estudar tudo de uma vez.</p><button class="btn" id="h">Voltar ao início</button></div>';
  document.getElementById('h').onclick=home;
@@ -210,10 +210,12 @@ function gl(k){var d=D[k],t=stat(k);return '<button class="deck" style="--a:'+d.
 function fd(v,e,n,a,t){return '<button class="deck" style="--a:'+a+'" data-v="'+v+'"><span class="em">'+e+'</span><b>'+n+'</b><div class="small">'+t+'</div></button>'}
 function home(v){
  if(typeof v==='string')V=v;
+ if(S.sess)S.sess.act=false;S.view=V;save();
  var tot=stat(),lv=Math.floor(S.xp/100)+1,h='<div class="hero"><div class="mas">🦉</div><div><h1>Treino do 6º ano</h1><div class="small">Matemática e Português, com macetes e simulados</div></div></div><div class="stats"><span class="pill">🔥 '+S.streak+' dia(s) seguidos</span><span class="pill">🏅 Nível '+lv+'</span><span class="pill">⭐ '+tot.d+'/'+tot.n+'</span></div><div class="bar" style="--a:#ffb703"><i style="width:'+(S.xp%100)+'%"></i></div><div class="small">'+(100-S.xp%100)+' XP para o próximo nível</div>';
+ if(S.sess){var o=S.sess;h+='<button class="deck mix" id="ct"><span class="em">▶️</span><b>Continuar de onde parou</b><div class="small">'+(o.t==='sim'?'Simulado de '+(o.sim===1?'Português':'Matemática')+', questão '+Math.min(o.i+1,o.ids.length)+' de '+o.ids.length:'Sessão de cards, card '+Math.min(o.i+1,o.q.length)+' de '+o.q.length)+'</div></button>'}
  if(!V){
   var m=stat('M'),p=stat('P');
-  h+='<p class="sub">Escolha uma pasta para estudar.</p>'+fd('M','📐','Matemática','#1c7ed6',m.d+' de '+m.n+' cards dominados')+fd('P','📖','Português','#d6336c',p.d+' de '+p.n+' cards dominados')+fd('S','📝','Simulados','#e8590c','Português e Matemática, 15 questões cada')+'<button class="btn" id="rs">Zerar progresso</button>';
+  h+='<p class="sub">Escolha uma pasta para estudar.</p>'+fd('M','📐','Matemática','#1c7ed6',m.d+' de '+m.n+' cards dominados')+fd('P','📖','Português','#d6336c',p.d+' de '+p.n+' cards dominados')+fd('S','📝','Simulados','#e8590c','Português e Matemática, 15 questões cada')+'<details><summary>💾 Salvar ou transferir progresso</summary><p class="small">Gere um código e guarde (WhatsApp, bloco de notas). Para voltar o progresso, cole o código abaixo e restaure.</p><button class="btn" id="bg">Gerar código de progresso</button><textarea id="cd2" placeholder="O código aparece aqui. Para restaurar, cole um código aqui."></textarea><button class="btn" id="br">Restaurar a partir do código</button><p class="small" id="bm"></p></details><button class="btn" id="rs">Zerar progresso</button>';
  }else{
   h+='<p><button class="link" data-v="">← Voltar para as pastas</button></p>';
   if(V==='S'){
@@ -229,6 +231,11 @@ function home(v){
  app.innerHTML=h;
  app.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){home(b.dataset.v)}});
  app.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){start(b.dataset.k)}});
+ var ct=document.getElementById('ct');if(ct)ct.onclick=resume;
+ var bg=document.getElementById('bg');if(bg){var cd=document.getElementById('cd2'),bm=document.getElementById('bm');
+ bg.onclick=function(){var c=JSON.parse(JSON.stringify(S));delete c.sess;delete c.view;cd.value=btoa(JSON.stringify(c));cd.select();var ok=false;try{navigator.clipboard.writeText(cd.value);ok=true}catch(e){}bm.textContent=ok?'Código gerado e copiado. Guarde em um lugar seguro.':'Código gerado. Copie o texto acima e guarde.'};
+ document.getElementById('br').onclick=function(){try{var o=JSON.parse(atob(cd.value.trim()));if(!o||typeof o.box!=='object')throw 0;S=o;S.xp=S.xp||0;S.streak=S.streak||0;S.last=S.last||'';save();bm.textContent='Progresso restaurado!';setTimeout(function(){home('')},800)}catch(e){bm.textContent='Código inválido. Confira se copiou o código inteiro.'}};
+}
  var r=document.getElementById('rs');if(r)r.onclick=function(){if(this.dataset.s){S={box:{},xp:0,streak:0,last:''};save();home('')}else{this.dataset.s=1;this.textContent='Tem certeza? Toque de novo'}};
 }
 var TX={
@@ -272,14 +279,20 @@ function nm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/
 function chk(t,g){var n=nm(t);if(!n)return false;return g.some(function(a){return a.every(function(k){
  if(k[0]==='#'){var m=n.replace(/(\d)\.(\d{3})(?!\d)/g,'$1$2').match(/\d+(?:[.,]\d+)?/);return !!m&&Math.abs(parseFloat(m[0].replace(',','.'))-parseFloat(k.slice(1)))<1e-9}
  return n.indexOf(k)>=0})})}
-function sim(n,ids){var Q=SIM[n];ids=ids||Q.map(function(q,i){return i});cur={sim:n,Q:Q,ids:ids,i:0,ok:0,wrong:[]};sq()}
+function ss(){if(!cur)return;S.sess=cur.sim?{t:'sim',act:true,sim:cur.sim,ids:cur.ids,i:cur.i,ok:cur.ok,wrong:cur.wrong}:{t:'card',act:true,q:cur.q,i:cur.i,ok:cur.ok,re:cur.re};save()}
+function sv(){cur.i++;ss();cur.i--}
+function resume(){var o=S.sess;if(!o)return false;o.act=true;save();
+ if(o.t==='sim'){cur={sim:o.sim,Q:SIM[o.sim],ids:o.ids,i:o.i,ok:o.ok,wrong:o.wrong};sq()}
+ else{cur={q:o.q,i:o.i,ok:o.ok,re:o.re,flip:false};show()}
+ return true}
+function sim(n,ids){var Q=SIM[n];ids=ids||Q.map(function(q,i){return i});cur={sim:n,Q:Q,ids:ids,i:0,ok:0,wrong:[]};ss();sq()}
 function sq(){
  var id=cur.ids[cur.i];if(id===undefined)return se();
  var q=cur.Q[id],cl=Array.isArray(q[2]),N=cur.ids.length,a=cur.sim===1?'#d6336c':'#1c7ed6';
  app.innerHTML='<div class="top"><button class="link" id="bk">← Sair</button><span class="pill">'+(cur.sim===1?'Português':'Matemática')+(N<15?' (refazendo erros)':'')+'</span></div><div class="prog"><div class="bar" style="--a:'+a+'"><i style="width:'+Math.round(100*cur.i/N)+'%"></i></div><b>'+(cur.i+1)+'/'+N+'</b></div>'+(q[0]?'<div class="txt">'+TX[q[0]]+'</div>':'')+'<p><b>'+q[1]+'</b></p><div id="bd"></div><div id="fb"></div>';
  document.getElementById('bk').onclick=home;
  var bd=document.getElementById('bd'),fb=document.getElementById('fb');
- function mk(ok){if(ok){cur.ok++;S.xp+=5;fx('🎉')}else{cur.wrong.push(id);fx('💪')}save()}
+ function mk(ok){if(ok){cur.ok++;S.xp+=5;fx('🎉')}else{cur.wrong.push(id);fx('💪')}save();sv()}
  function nx(){var b=document.createElement('button');b.className='btn';b.textContent=cur.i===N-1?'Ver resultado':'Próxima →';b.onclick=function(){cur.i++;sq()};fb.appendChild(b)}
  if(cl){
   bd.innerHTML=q[2].map(function(t,i){return '<button class="opt" data-i="'+i+'">'+'abcd'[i]+') '+t+'</button>'}).join('');
@@ -294,19 +307,20 @@ function sq(){
    this.disabled=true;var ta=document.getElementById('ta'),ok=chk(ta.value,q[3]);ta.readOnly=true;mk(ok);
    fb.innerHTML=ok?'<div class="fb">✅ Correto! Resposta esperada: '+q[2]+'</div>':'<div class="fb">❌ Resposta esperada: '+q[2]+'</div><button class="btn" id="ov">Minha resposta está certa, só escrevi diferente</button>';
    var ov=document.getElementById('ov');
-   if(ov)ov.onclick=function(){cur.wrong=cur.wrong.filter(function(x){return x!==id});cur.ok++;S.xp+=5;save();fx('🎉');fb.firstChild.textContent='✅ Contada como certa.';ov.remove()};
+   if(ov)ov.onclick=function(){cur.wrong=cur.wrong.filter(function(x){return x!==id});cur.ok++;S.xp+=5;save();sv();fx('🎉');fb.firstChild.textContent='✅ Contada como certa.';ov.remove()};
    nx();
   };
  }
 }
 function se(){
  var N=cur.ids.length,p=Math.round(100*cur.ok/N),k=cur.sim===1?'bP':'bM',w=cur.wrong.slice(),n=cur.sim;
- if(N===15){S.best=S.best||{};if((S.best[k]||0)<cur.ok)S.best[k]=cur.ok}save();
+ if(N===15){S.best=S.best||{};if((S.best[k]||0)<cur.ok)S.best[k]=cur.ok}delete S.sess;save();
  app.innerHTML='<div class="end"><div class="big">'+(p>=80?'🏆':p>=50?'⭐':'💪')+'</div><h1>'+cur.ok+' de '+N+' ('+p+'%)</h1><p>'+(w.length?'Você errou '+w.length+'. Que tal refazer só essas?':'Nenhum erro! Parabéns!')+'</p>'+(w.length?'<button class="btn" id="rw">🔁 Refazer só as que errei ('+w.length+')</button>':'')+'<button class="btn" id="rp">Refazer o simulado inteiro</button><button class="btn" id="h">Voltar</button></div>';
  document.getElementById('h').onclick=home;document.getElementById('rp').onclick=function(){sim(n)};
  var r=document.getElementById('rw');if(r)r.onclick=function(){sim(n,w)};
 }
-home();
+V=S.view||'';
+try{if(!(S.sess&&S.sess.act&&resume()))home()}catch(e){delete S.sess;save();home('')}
 </script>
 </body>
 </html>
